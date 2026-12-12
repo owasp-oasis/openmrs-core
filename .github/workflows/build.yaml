@@ -51,17 +51,7 @@ jobs:
           java-version: ${{ matrix.java-version }}
           cache: 'maven'
       - name: Install dependencies
-        run: >
-          mvn clean install
-          -DskipTests=true
-          -Dmaven.javadoc.skip=true
-          -Dspotbugs.skip=${{ matrix.java-version != '21' || matrix.platform != 'ubuntu-latest' }}
-          -Dmaven.wagon.http.retryHandler.count=5
-          -Daether.connector.http.retries=5
-          --batch-mode
-          --show-version
-          --no-transfer-progress
-          --file pom.xml
+        run: mvn clean install -DskipTests=true -D"maven.javadoc.skip"=true -D"spotbugs.skip"=${{ matrix.java-version != '21' || matrix.platform != 'ubuntu-latest' }} -Dmaven.wagon.http.retryHandler.count=5 -Daether.connector.http.retries=5 --batch-mode --show-version --no-transfer-progress --file pom.xml
       - name: Test
         run: >
           mvn test
